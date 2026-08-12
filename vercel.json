@@ -1,14 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "helper-htmls/**"
-    }
-  },
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/api"
+      "source": "/",
+      "destination": "/helper-htmls/compressor.html"
+    },
+    {
+      "source": "/renderer.js",
+      "destination": "/helper-htmls/renderer.js"
     }
   ]
 }
