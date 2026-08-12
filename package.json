@@ -1,7 +1,8 @@
 {
   "name": "dwp-finals-test",
   "version": "1.0.0",
-  "description": "",
+  "description": "Electron folder compressor with a static browser build",
+  "private": true,
   "main": "index.js",
   "dependencies": {
     "archiver": "^8.0.0",
