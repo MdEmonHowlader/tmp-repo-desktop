@@ -1,0 +1,40 @@
+Where did we host the project? (Which IP address/domain/port number?)
+- This is an Electron desktop application. It is not hosted on an IP address, domain, or port.
+
+How do we run the project?
+- Open a terminal in the project folder, run `npm install`, and then run `npm start`.
+
+We are removing a folder during submission. Why? How can your course teacher check your work
+properly if you just remove a folder?
+- We remove the node_modules folder because it is very large and its packages can be recreated. The teacher can run `npm install` to install all dependencies listed in package.json, then run `npm start` to check the project.
+
+
+
+List some runtime errors you faced during this work  (copy paste in full from the console):
+- Error 1:
+
+```
+'electron' is not recognized as an internal or external command,
+operable program or batch file.
+```
+
+- Error 2:
+
+```
+App threw an error during load
+Error: Cannot find module 'tools.js'
+Require stack:
+    at node:internal/modules/cjs/loader:1524:15
+    at Module._resolveFilename (node:electron/js2c/browser_init:2:144262)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1078:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1102:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1129:12)
+    at node:internal/modules/cjs/loader:1301:5
+    at Module._load (node:electron/js2c/node_init:2:18068)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:262:19)
+    at Module.require (node:internal/modules/cjs/loader:1624:12)
+    at require (node:internal/modules/helpers:153:16)
+```
+
+Disclosure of AI usage
+- AI was used for research, understanding Electron IPC, finding runtime errors, and reviewing the code. I reviewed and understood the final code before submission.

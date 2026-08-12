@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Compressor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #eeeeee;
+            padding-top: 70px;
+        }
+
+        .box {
+            width: 420px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #cccccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+        }
+
+        progress {
+            width: 90%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>File Compressor</h1>
+        <h3 id="clock"></h3>
+
+        <button id="compress">Choose Folder and Compress</button>
+
+        <progress id="progress" value="0" max="100"></progress>
+        <p id="progress-text">0%</p>
+        <p id="output">No folder selected</p>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

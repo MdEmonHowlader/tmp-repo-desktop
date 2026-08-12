@@ -1,0 +1,153 @@
+This is a manual, not a sequential task list.
+
+1. You may need it....
+
+Await can only be used from inside an async function.
+
+To make a function async you simply put async before its declaration.
+
+For example:
+
+
+function add(x,y){
+    return x+y;
+}
+
+
+To make this function async you have to do:
+
+
+async function add(x,y){
+    return x+y;
+}
+
+
+
+2. The two projects are mostly complete. You will find your necessary
+html/js functions files at:
+
+helper-htmls/
+tools.js
+
+
+In tools.js I have given two functions:
+
+1)
+createAndStartDownload
+
+it takes a url and a folder directory path and downloads the file in there.
+
+
+2)
+createAndStartCompression
+
+It takes a folder directory and compresses that folder to folder.zip in its
+parent directory.
+
+
+Both of these give an object. And you can use 
+obj.finished() function to see whether the download/compression finished
+and obj.getProgress() to get the download/compression progress.
+
+
+To get directory path you can use an "Open Dialog" 
+I have written a  sample usage code for you.
+
+
+```
+   let path = ""
+   const dir = electron.dialog.showOpenDialogSync({
+        properties:["openDirectory"]
+    }); 
+    
+        // As soon as this line runs, a Open popup will appear, and
+        // whatever you select, will be inside dir[0].
+    if (dir)
+       path  = dir[0];
+
+```
+
+You can use that path for the above two functions.
+Like this:
+
+const dl = download("www.google.com", path);
+
+or,
+
+const cm = compress(path);
+
+Also:
+
+
+
+I have already taken care of the invoke function exposure
+code for you (yay). So no need to worry about writing the
+preloader script. (You still have to load it though using a preloader).
+Feel free to use the code given to you from the last class.
+
+
+3. Fix exports related issues. Do not export extra stuffs.
+
+
+4. Keep pasting your errors in appropriate section in Answerme.txt
+I want to see your effort, even if you fail to complete it. And
+this section proves your effort.
+
+
+
+5. You may need to implement 2 signals in the main process, one to start,
+and other to get progress.
+
+
+Work Completed
+==============
+
+Assigned Project: File Compressor
+
+1. Installed Electron and the required npm packages.
+
+2. Fixed the module import and export:
+   - index.js imports tools.js using require("./tools").
+   - tools.js exports only createAndStartCompression.
+
+3. Created an Electron BrowserWindow in index.js.
+   The window loads helper-htmls/compressor.html and uses preload.js.
+
+4. Added an Open Dialog so the user can select a folder.
+
+5. Added two IPC signals in the main process:
+   - start-compression: selects a folder and starts compression.
+   - get-compression-progress: returns the current compression progress.
+
+6. Used createAndStartCompression(source) from tools.js.
+   It creates source.zip beside the selected source folder.
+
+7. Updated preload.js to safely expose ipcRenderer.invoke to the HTML page.
+
+8. Updated helper-htmls/compressor.html with:
+   - Choose Folder and Compress button
+   - Progress bar
+   - Progress percentage
+   - Output path
+
+9. Updated helper-htmls/renderer.js to:
+   - Start compression when the button is clicked
+   - Request progress every 500 milliseconds
+   - Show errors and completion status
+
+10. Updated package.json so `npm start` runs the Electron application.
+
+11. Tested the compression library with a sample folder.
+    The ZIP file was created successfully.
+
+
+How to Run
+==========
+
+1. Open a terminal inside the project folder.
+2. Run: npm install
+3. Run: npm start
+4. Click "Choose Folder and Compress".
+5. Select a folder.
+6. Wait until the progress reaches 100%.
+7. The ZIP file will be created beside the selected folder.
